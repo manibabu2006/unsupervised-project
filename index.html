@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIH26042 · Heritage Circuit Intelligence</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">HC</div><div><strong>Heritage Circuits</strong><small>SIH26042 · Intelligence</small></div></div>
+  <nav>
+    <a class="nav active" href="#overview"><span>◫</span> Overview</a>
+    <a class="nav" href="#clusters"><span>◉</span> Cluster Explorer</a>
+    <a class="nav" href="#sites"><span>⌖</span> Heritage Sites</a>
+    <a class="nav" href="#validation"><span>▤</span> Validation</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="status-dot"></div><div><b>Prototype ready</b><small>Local · no server required</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div><span class="eyebrow">SMART TOURISM · SIKKIM</span><h1>Heritage Circuit Intelligence</h1><p>Discover meaningful monastery circuits with explainable clustering.</p></div>
+<div class="top-actions"><label class="upload-btn">↑ Import dataset<input type="file" id="csvInput" accept=".csv,text/csv"></label><button id="exportBtn" class="btn secondary">↓ Export clusters</button></div></header>
+<section class="toolbar"><div class="mode-wrap"><button id="thematicBtn" class="mode active">Thematic</button><button id="geoBtn" class="mode">Geo-thematic</button></div><div class="toolbar-meta"><span class="chip" id="dataBadge">Illustrative demo data</span><span id="updatedLabel">30 heritage sites</span></div></section>
+<section class="kpis">
+<div class="kpi"><div class="kpi-label">Sites analyzed <span>↗</span></div><strong id="siteCount">30</strong><small>Across Sikkim · demo set</small></div>
+<div class="kpi"><div class="kpi-label">Circuit groups <span>◉</span></div><strong id="clusterCount">5</strong><small>Current clustering cut</small></div>
+<div class="kpi"><div class="kpi-label">Silhouette score <span>⌁</span></div><strong id="silhouette">—</strong><small>Separation · higher is better</small></div>
+<div class="kpi"><div class="kpi-label">Cophenetic correlation <span>⌖</span></div><strong id="cophenetic">—</strong><small>Tree fit to pairwise distances</small></div>
+</section>
+<section class="grid-main">
+<div class="panel chart-panel"><div class="panel-head"><div><h2>Cluster landscape</h2><p>Interactive projection of sites by geographic position</p></div><div class="legend" id="legend"></div></div><div class="scatter" id="scatter"></div></div>
+<div class="panel controls"><div class="panel-head"><div><h2>Model controls</h2><p>Explore clustering outcomes</p></div><span class="badge">LIVE</span></div>
+<label class="control-label">Number of circuits <b id="kValue">5</b></label><input id="kSlider" type="range" min="2" max="8" value="5">
+<div class="control-row"><label>Linkage method</label><select id="linkage"><option value="complete">Complete</option><option value="average">Average</option></select></div>
+<div class="weights"><div class="weight-head"><b>Traveller profile</b><button id="resetWeights">Reset</button></div><div class="persona-row"><button class="persona active" data-p="balanced">Balanced</button><button class="persona" data-p="culture">Culture</button><button class="persona" data-p="easy">Easy access</button><button class="persona" data-p="remote">Remote</button></div>
+<div class="weight"><label>Accessibility <span id="wAccessVal">35%</span></label><input id="wAccess" type="range" min="0" max="100" value="35"></div>
+<div class="weight"><label>Heritage era <span id="wEraVal">25%</span></label><input id="wEra" type="range" min="0" max="100" value="25"></div>
+<div class="weight"><label>Visitor prominence <span id="wFootVal">25%</span></label><input id="wFoot" type="range" min="0" max="100" value="25"></div>
+<div class="weight"><label>Permit ease <span id="wPermitVal">15%</span></label><input id="wPermit" type="range" min="0" max="100" value="15"></div></div>
+<div class="callout"><b>Method:</b> Mixed-data Gower-style dissimilarity → agglomerative hierarchical clustering → selected K.</div></div>
+</section>
+<section class="grid-two" id="clusters"><div class="panel"><div class="panel-head"><div><h2>Cluster breakdown</h2><p>Site groups with profile summaries</p></div></div><div id="clusterCards" class="cluster-cards"></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Cluster hierarchy</h2><p>Merge levels for the selected cut</p></div></div><div id="dendro" class="dendro"></div></div></section>
+<section class="grid-two" id="validation"><div class="panel"><div class="panel-head"><div><h2>Validation snapshot</h2><p>Comparison with reference circuit labels, if present</p></div></div><div class="validation-grid" id="validationMetrics"></div><div class="note" id="validationNote">Import a dataset with reference_circuit_id to calculate external validation.</div></div>
+<div class="panel"><div class="panel-head"><div><h2>Tourism arrivals context</h2><p>Illustrative trend · replace with official arrivals file</p></div></div><div id="arrivalsChart" class="arrivals"></div></div></section>
+<section class="panel table-panel" id="sites"><div class="panel-head"><div><h2>Heritage-site directory</h2><p>Search, inspect, and export the active clustering results</p></div><input id="search" class="search" placeholder="Search site, district, lineage…"></div><div class="table-wrap"><table><thead><tr><th>Site</th><th>District</th><th>Era</th><th>Lineage</th><th>Access</th><th>Footfall</th><th>Cluster</th></tr></thead><tbody id="siteTable"></tbody></table></div><div class="table-foot" id="tableFoot"></div></section>
+<footer>SIH26042 · Prototype for thematic tourist-circuit design · Dataset values marked illustrative</footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>
